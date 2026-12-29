@@ -17,7 +17,8 @@ class PestHandler(StairHandler):
     trial. Iteration stops when the PEST run ends; :attr:`threshold` then
     holds the estimate. Saving (``saveAsText``, ``saveAsExcel``,
     ``saveAsPickle``) and :class:`~psychopy.data.ExperimentHandler`
-    integration are inherited from ``StairHandler``.
+    integration are inherited from ``StairHandler``; in addition, the
+    estimate is saved with the last trial as ``<name>.threshold``.
 
     Steps are linear: express the intensity in the unit you want PEST to
     step in (e.g. dB). A correct response steps the intensity *down*.
@@ -122,6 +123,9 @@ class PestHandler(StairHandler):
         if self.getExp() is not None:
             self.getExp().addData(self.name + ".response", result)
         self.calculateNextIntensity()
+        if self.finished and self.getExp() is not None:
+            # No trial is run at the estimate, so save it with the last trial.
+            self.getExp().addData(self.name + ".threshold", self.threshold)
 
     def calculateNextIntensity(self):
         """Update PEST with the last response and set the next intensity."""

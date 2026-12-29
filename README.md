@@ -88,12 +88,13 @@ Both examples are in `toolbox/examples`:
 ## PsychoPy plugin
 
 The [`python`](python) folder contains `psychopy-pest`, a PsychoPy plugin that
-adds the same procedure as `psychopy.data.PestHandler`, plus a
-dependency-free `PEST` class. It gives identical results to the MATLAB
-functions. Install it into the Python environment that runs PsychoPy:
+adds the same procedure as `psychopy.data.PestHandler` and as a loop type in
+PsychoPy Builder, plus a dependency-free `PEST` class. It gives identical
+results to the MATLAB functions. Install it into the Python environment that
+runs PsychoPy:
 
 ```bash
-pip install "psychopy-pest @ git+https://github.com/ZhenxianLi/PEST_Toolbox#subdirectory=python"
+pip install psychopy-pest
 ```
 
 See [`python/README.md`](python/README.md) for usage, and

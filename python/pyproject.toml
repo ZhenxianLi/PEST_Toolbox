@@ -30,6 +30,9 @@ Issues = "https://github.com/ZhenxianLi/PEST_Toolbox/issues"
 [project.entry-points."psychopy.data"]
 PestHandler = "psychopy_pest.handler:PestHandler"
 
+[project.entry-points."psychopy.experiment.loops"]
+PestHandler = "psychopy_pest.loops:PestHandler"
+
 [tool.setuptools.dynamic]
 version = { attr = "psychopy_pest.__version__" }
 

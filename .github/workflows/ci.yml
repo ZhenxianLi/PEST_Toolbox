@@ -51,10 +51,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Check the license copy is up to date
         run: cmp ../LICENSE LICENSE
-      - name: Install PsychoPy (minimal dependencies for psychopy.data)
+      - name: Install PsychoPy (minimal dependencies for psychopy.data and .experiment)
         if: matrix.psychopy
         run: |
-          pip install numpy pandas packaging six json_tricks i18next
+          pip install numpy pandas packaging six json_tricks i18next astunparse esprima pyyaml scipy
           pip install --no-deps psychopy
       - name: Install the plugin
         run: pip install ".[test]"

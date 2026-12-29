@@ -3,7 +3,7 @@
 A [PsychoPy](https://www.psychopy.org) plugin that adds **PEST** (Parameter
 Estimation by Sequential Testing; Taylor & Creelman, 1967) as
 `psychopy.data.PestHandler`, alongside PsychoPy's own `StairHandler` and
-`QuestHandler`.
+`QuestHandler`, and as a loop type in PsychoPy Builder.
 
 > Taylor, M. M., & Creelman, C. D. (1967). PEST: Efficient estimates on
 > probability functions. *The Journal of the Acoustical Society of America*,
@@ -21,14 +21,41 @@ for the rules.
 In the Python environment that runs PsychoPy:
 
 ```bash
-pip install "psychopy-pest @ git+https://github.com/ZhenxianLi/PEST_Toolbox#subdirectory=python"
+pip install psychopy-pest
 ```
 
 In the PsychoPy app, open **Tools → Plugins/packages manager → Packages**
-and install the same address, or run the command above in the app's
+and install `psychopy-pest`, or run the command above in the app's
 terminal.
 
-## Usage with PsychoPy
+## Usage in Builder
+
+In [PsychoPy Studio](https://www.psychopy.org/download.html), click **Add
+Loop** in the Flow panel and choose **New pest staircase...**:
+
+1. Set the **start value** and the step sizes. Steps are linear, and a
+   correct response makes the level go **down**, so lower values should be
+   harder.
+2. Use `$level` in the component that PEST should control, set to update
+   every repeat.
+3. Add a Keyboard component to the Routine, tick **Store correct** and set
+   the correct answer. It then sends each response to the staircase.
+
+The loop ends when PEST finishes. The threshold estimate is saved in the
+column `<loop name>.threshold`, in the row of the last trial, and is
+available in later Routines as `$<loop name>.threshold`.
+
+Limitations:
+
+- The Builder in the older PsychoPy app (`psychopy_app`) has a fixed list of
+  loop types and does not offer PEST. There, create the handler in a Code
+  component as shown below.
+- Like PsychoPy's own staircase loop, it runs in Python only, not online
+  (PsychoJS).
+- Everyone who opens the experiment needs the plugin installed. Without it,
+  PsychoPy opens the loop as an ordinary trial loop.
+
+## Usage in code
 
 ```python
 from psychopy import plugins
@@ -56,9 +83,6 @@ staircase.saveAsExcel('pest_run.xlsx')
 `saveAs*` methods and `ExperimentHandler.addLoop` work as usual. A correct
 response steps the intensity **down**, and steps are linear: express the
 intensity in the unit PEST should step in (for example, dB).
-
-In Builder, enable the plugin in the plugin manager and create the handler in
-a Code component.
 
 ## Usage without PsychoPy
 
