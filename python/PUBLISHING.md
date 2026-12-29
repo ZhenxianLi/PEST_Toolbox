@@ -28,7 +28,7 @@ For each release:
 2. Merge the change into `main` with CI green.
 3. Create a GitHub release at
    <https://github.com/ZhenxianLi/PEST_Toolbox/releases/new> with the tag
-   `v<version>` (for example `v2.1.0`). The workflow fails if the tag does
+   `v<version>` (for example `v2.2.0`). The workflow fails if the tag does
    not match `__version__`.
 4. Check the new version at <https://pypi.org/project/psychopy-pest/>.
 
@@ -90,4 +90,5 @@ PsychoPy:
 | PyPI / pip            | `psychopy-pest` (every registry plugin is `psychopy-<name>`) |
 | Python import         | `psychopy_pest`                                         |
 | Class in PsychoPy     | `psychopy.data.PestHandler` (like `QuestHandler`, `PsiHandler`) |
-| Entry point group     | `psychopy.data` in `pyproject.toml`                     |
+| Loop in Builder       | `psychopy.experiment.loops.PestHandler` (like `StairHandler`, which also has the same name in both places) |
+| Entry point groups    | `psychopy.data` and `psychopy.experiment.loops` in `pyproject.toml` |
